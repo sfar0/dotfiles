@@ -21,6 +21,19 @@ hl.window_rule({
     opacity = "1 1",
 })
 
+-- Gaming/perf: strip compositor overhead from any fullscreen window
+-- (games, video, slideshows). No animations, blur or shadows while fullscreen
+-- so the compositor has the least work to do.
+hl.window_rule({
+    name = "fullscreen-perf",
+    match = { fullscreen = true },
+    no_anim = true,
+    no_blur = true,
+    no_shadow = true,
+    border_size = 0,
+    idle_inhibit = "fullscreen",
+})
+
 -- Fix some dragging issues with XWayland
 -- hl.window_rule({ match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false }, no_focus = true })
 -- hl.window_rule({ match = { xwayland = true }, no_blur = true, no_shadow = true })

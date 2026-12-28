@@ -1,31 +1,18 @@
-return { -- Collection of various small independent plugins/modules
-	"echasnovski/mini.nvim",
-	config = function()
-		-- Better Around/Inside textobjects
-		--
-		-- Examples:
-		--  - va)  - [V]isually select [A]round [)]paren
-		--  - yinq - [Y]ank [I]nside [N]ext [Q]uote
-		--  - ci'  - [C]hange [I]nside [']quote
-		require("mini.ai").setup({ n_lines = 500 })
+-- mini.nvim: small, independent editing utilities (one suite, many modules).
+-- Each `require("mini.<mod>").setup()` enables one feature. Remove a module's
+-- setup call (and nothing else) to disable just that feature.
+--   ai       - better text objects: va)  yinq  ci'
+--   surround - add/delete/replace surroundings: saiw)  sd'  sr)'
+--   pairs    - auto-close brackets/quotes while typing
+--   comment  - toggle comments (gc in normal, gcc per line)
+--   cursorword - underline the word under the cursor after 100ms
+--   trailspace - highlight trailing whitespace
 
-		-- Add/delete/replace surroundings (brackets, quotes, etc.)
-		--
-		-- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-		-- - sd'   - [S]urround [D]elete [']quotes
-		-- - sr)'  - [S]urround [R]eplace [)] [']
-		require("mini.surround").setup()
+vim.pack.add({ "https://github.com/echasnovski/mini.nvim" })
 
-		-- ... and there is more!
-		--  Check out: https://github.com/echasnovski/mini.nvim
-		--
-		require("mini.pairs").setup()
-		require("mini.comment").setup({})
-		require("mini.cursorword").setup({
-			delay = 100,
-		})
-		require("mini.trailspace").setup({
-			only_in_normal_buffers = true,
-		})
-	end,
-}
+require("mini.ai").setup({ n_lines = 500 }) -- search inside a 500-line window
+require("mini.surround").setup()
+require("mini.pairs").setup()
+require("mini.comment").setup({})
+require("mini.cursorword").setup({ delay = 100 })
+require("mini.trailspace").setup({ only_in_normal_buffers = true })

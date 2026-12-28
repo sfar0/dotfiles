@@ -13,9 +13,7 @@
       "center": [
         {
           "id": "bar.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
+          "format": "dddd h:mm AP"
         },
         {
           "id": "bar.keyboard-layout"

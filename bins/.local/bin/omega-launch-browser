@@ -11,4 +11,11 @@ else
   private_flag="--incognito"
 fi
 
-exec setsid uwsm-app -- "$browser_exec" "${@/--private/$private_flag}"
+# uwsm-app only exists inside a uwsm-managed session (the old Hyprland setup).
+# Under niri, launch the browser directly in its own session.
+if [[ -n ${XDG_RUNTIME_DIR:-} && -e $XDG_RUNTIME_DIR/uwsm-app-daemon-in ]] \
+    && command -v uwsm-app >/dev/null 2>&1; then
+  exec setsid uwsm-app -- "$browser_exec" "${@/--private/$private_flag}"
+else
+  exec setsid "$browser_exec" "${@/--private/$private_flag}"
+fi

@@ -9,11 +9,34 @@ if (($# == 0)); then
 fi
 
 WINDOW_PATTERN="$1"
-LAUNCH_COMMAND="${2:-"uwsm-app -- $WINDOW_PATTERN"}"
-WINDOW_ADDRESS=$(hyprctl clients -j | jq -r --arg p "$WINDOW_PATTERN" '.[]|select((.class|test("\\b" + $p + "\\b";"i")) or (.title|test("\\b" + $p + "\\b";"i")))|.address' | head -n1)
 
-if [[ -n $WINDOW_ADDRESS ]]; then
-  hyprctl dispatch focuswindow "address:$WINDOW_ADDRESS"
+# uwsm-app only exists inside a uwsm-managed session (the old Hyprland setup).
+if [[ -n ${XDG_RUNTIME_DIR:-} && -e $XDG_RUNTIME_DIR/uwsm-app-daemon-in ]] \
+    && command -v uwsm-app >/dev/null 2>&1; then
+  DEFAULT_LAUNCH="uwsm-app -- $WINDOW_PATTERN"
 else
-  eval exec setsid $LAUNCH_COMMAND
+  DEFAULT_LAUNCH="$WINDOW_PATTERN"
 fi
+LAUNCH_COMMAND="${2:-$DEFAULT_LAUNCH}"
+
+# niri: find a matching window by app_id or title, then focus it by id.
+if [[ -n ${NIRI_SOCKET:-} ]] && command -v niri >/dev/null 2>&1; then
+  WINDOW_ID=$(niri msg -j windows | jq -r --arg p "$WINDOW_PATTERN" '
+    .[]
+    | select(((.app_id // "") | test("\\b" + $p + "\\b"; "i"))
+             or ((.title // "") | test("\\b" + $p + "\\b"; "i")))
+    | .id' | head -n1)
+
+  if [[ -n $WINDOW_ID ]]; then
+    exec niri msg action focus-window --id "$WINDOW_ID"
+  fi
+else
+  # Hyprland fallback.
+  WINDOW_ADDRESS=$(hyprctl clients -j | jq -r --arg p "$WINDOW_PATTERN" '.[]|select((.class|test("\\b" + $p + "\\b";"i")) or (.title|test("\\b" + $p + "\\b";"i")))|.address' | head -n1)
+
+  if [[ -n $WINDOW_ADDRESS ]]; then
+    exec hyprctl dispatch focuswindow "address:$WINDOW_ADDRESS"
+  fi
+fi
+
+eval exec setsid $LAUNCH_COMMAND

@@ -13,6 +13,7 @@ require("rules.jetbrains")
 require("rules.system")
 require("rules.steam")
 require("rules.browser")
+require("rules.games")
 require("rules.shell")
 
 -- DMS / Matugen generated colors (overrides the mocha defaults above).

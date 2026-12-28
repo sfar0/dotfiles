@@ -4,7 +4,7 @@
 hl.config({
     input = {
         kb_layout  = "fr,ara",
-        kb_options = "ctrl:nocaps,grp:alt_shift_toggle",
+        kb_options = "ctrl:nocaps,grp:alt_super_toggle",
         kb_variant = "",
         kb_model   = "",
         kb_rules   = "",

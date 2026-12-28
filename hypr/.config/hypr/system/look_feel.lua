@@ -21,8 +21,11 @@ hl.config({
 
         layout = "dwindle",
 
-        -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
-        allow_tearing = false,
+        -- Master toggle for tearing (reduces latency in fullscreen games).
+        -- Only fullscreen windows with an `immediate` window rule tear.
+        -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/
+        -- Set back to false if you ever see artifacts/flicker.
+        allow_tearing = true,
     },
 
     -- https://wiki.hypr.land/Configuring/Basics/Variables/#decoration

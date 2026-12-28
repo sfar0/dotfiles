@@ -1,132 +1,55 @@
-return { -- Autocompletion
-	"saghen/blink.cmp",
-	event = "VimEnter",
-	version = "1.*",
-	dependencies = {
-		-- Snippet Engine
-		{
-			"L3MON4D3/LuaSnip",
-			version = "2.*",
-			build = (function()
-				-- Build Step is needed for regex support in snippets.
-				-- This step is not supported in many windows environments.
-				-- Remove the below condition to re-enable on windows.
-				if vim.fn.has("win32") == 1 or vim.fn.executable("make") == 0 then
-					return
-				end
-				return "make install_jsregexp"
-			end)(),
-			dependencies = {
-				-- `friendly-snippets` contains a variety of premade snippets.
-				--    See the README about individual language/framework/plugin snippets:
-				--    https://github.com/rafamadriz/friendly-snippets
-				{
-					"rafamadriz/friendly-snippets",
-					config = function()
-						require("luasnip.loaders.from_vscode").lazy_load()
-					end,
-				},
-			},
-			opts = {},
+-- Autocompletion (blink.cmp) + snippet engine (LuaSnip/friendly-snippets).
+-- The snippet plugins must be registered before blink.cmp is configured below.
+-- (lazydev, an extra completion source, is registered in lspconfig.lua.)
+-- - keymap preset 'default': <C-y> accept, <C-space> docs, <Tab> snippet nav.
+-- - 'fuzzy.implementation = "lua"': pure-Lua matcher, no binary needed. Switch
+--   to 'prefer_rust_with_warning' for the faster Rust matcher.
+
+vim.pack.add({
+	-- version pins replicate the previous lazy.nvim ranges (blink "1.*", LuaSnip "2.*").
+	-- vim.version.range picks the latest matching tagged release instead of main,
+	-- e.g. main for blink.cmp tracks the incompatible v2 rewrite.
+	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.x") },
+	{ src = "https://github.com/L3MON4D3/LuaSnip", version = vim.version.range("2.x") },
+	"https://github.com/rafamadriz/friendly-snippets",
+})
+
+-- Make the built-in snippet collections available.
+require("luasnip.loaders.from_vscode").lazy_load()
+
+require("blink.cmp").setup({
+	keymap = { preset = "default" }, -- see :help blink-cmp-config-keymap
+
+	appearance = {
+		nerd_font_variant = "normal", -- text labels instead of nerd-font icons
+		use_nvim_cmp_as_default = true,
+		kind_icons = {
+			Text = "Text", Method = "Method", Function = "Function", Constructor = "Constructor",
+			Field = "Field", Variable = "Variable", Class = "Class", Interface = "Interface",
+			Module = "Module", Property = "Property", Unit = "Unit", Value = "Value",
+			Enum = "Enum", Keyword = "Keyword", Snippet = "Snippet", Color = "Color",
+			File = "File", Reference = "Reference", Folder = "Folder", EnumMember = "EnumMember",
+			Constant = "Constant", Struct = "Struct", Event = "Event", Operator = "Operator",
+			TypeParameter = "TypeParameter",
 		},
-		"folke/lazydev.nvim",
 	},
-	--- @module 'blink.cmp'
-	--- @type blink.cmp.Config
-	opts = {
-		keymap = {
-			-- 'default' (recommended) for mappings similar to built-in completions
-			--   <c-y> to accept ([y]es) the completion.
-			--    This will auto-import if your LSP supports it.
-			--    This will expand snippets if the LSP sent a snippet.
-			-- 'super-tab' for tab to accept
-			-- 'enter' for enter to accept
-			-- 'none' for no mappings
-			--
-			-- For an understanding of why the 'default' preset is recommended,
-			-- you will need to read `:help ins-completion`
-			--
-			-- No, but seriously. Please read `:help ins-completion`, it is really good!
-			--
-			-- All presets have the following mappings:
-			-- <tab>/<s-tab>: move to right/left of your snippet expansion
-			-- <c-space>: Open menu or open docs if already open
-			-- <c-n>/<c-p> or <up>/<down>: Select next/previous item
-			-- <c-e>: Hide menu
-			-- <c-k>: Toggle signature help
-			--
-			-- See :h blink-cmp-config-keymap for defining your own keymap
-			preset = "default",
 
-			-- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
-			--    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
+	completion = {
+		ghost_text = { enabled = false }, -- turn on to preview completion inline
+		documentation = { auto_show = true, auto_show_delay_ms = 500 },
+		menu = {
+			draw = { columns = { { "label", "label_description", gap = 1 }, { "kind_icon" } } },
 		},
-
-		appearance = {
-			-- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-			-- Adjusts spacing to ensure icons are aligned
-			nerd_font_variant = "normal", -- Use text instead of icons
-			use_nvim_cmp_as_default = true,
-			kind_icons = {
-				Text = "Text",
-				Method = "Method",
-				Function = "Function",
-				Constructor = "Constructor",
-				Field = "Field",
-				Variable = "Variable",
-				Class = "Class",
-				Interface = "Interface",
-				Module = "Module",
-				Property = "Property",
-				Unit = "Unit",
-				Value = "Value",
-				Enum = "Enum",
-				Keyword = "Keyword",
-				Snippet = "Snippet",
-				Color = "Color",
-				File = "File",
-				Reference = "Reference",
-				Folder = "Folder",
-				EnumMember = "EnumMember",
-				Constant = "Constant",
-				Struct = "Struct",
-				Event = "Event",
-				Operator = "Operator",
-				TypeParameter = "TypeParameter",
-			},
-		},
-
-		completion = {
-			-- By default, you may press `<c-space>` to show the documentation.
-			-- Optionally, set `auto_show = true` to show the documentation after a delay.
-			ghost_text = { enabled = false },
-			documentation = { auto_show = true, auto_show_delay_ms = 500 },
-			menu = {
-				draw = {
-					columns = { { "label", "label_description", gap = 1 }, { "kind_icon" } },
-				},
-			},
-		},
-
-		sources = {
-			default = { "lsp", "path", "snippets", "lazydev", "buffer" },
-			providers = {
-				lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
-			},
-		},
-
-		snippets = { preset = "luasnip" },
-
-		-- Blink.cmp includes an optional, recommended rust fuzzy matcher,
-		-- which automatically downloads a prebuilt binary when enabled.
-		--
-		-- By default, we use the Lua implementation instead, but you may enable
-		-- the rust implementation via `'prefer_rust_with_warning'`
-		--
-		-- See :h blink-cmp-config-fuzzy for more information
-		fuzzy = { implementation = "lua" },
-
-		-- Shows a signature help window while you type arguments for a function
-		signature = { enabled = false },
 	},
-}
+
+	sources = {
+		default = { "lsp", "path", "snippets", "lazydev", "buffer" },
+		providers = {
+			lazydev = { module = "lazydev.integrations.blink", score_offset = 100 }, -- prefer Neovim-API suggestions
+		},
+	},
+
+	snippets = { preset = "luasnip" },
+	fuzzy = { implementation = "lua" }, -- 'prefer_rust_with_warning' for speed
+	signature = { enabled = false }, -- disable the signature-help popup
+})

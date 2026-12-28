@@ -3,4 +3,17 @@
 # omega:summary=Launch a TUI command in the default terminal with Omega styling
 # omega:args=<command> [args...]
 
-exec setsid uwsm-app -- xdg-terminal-exec --app-id=org.omega.$(basename $1) -e "$1" "${@:2}"
+args=(
+  xdg-terminal-exec
+  "--app-id=org.omega.$(basename "$1")"
+  -e "$1"
+  "${@:2}"
+)
+
+# uwsm-app is Hyprland/UWSM-specific; use it only when its daemon is available.
+if [[ -n ${XDG_RUNTIME_DIR:-} && -e $XDG_RUNTIME_DIR/uwsm-app-daemon-in ]] \
+    && command -v uwsm-app >/dev/null 2>&1; then
+  exec setsid uwsm-app -- "${args[@]}"
+else
+  exec setsid "${args[@]}"
+fi

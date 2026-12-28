@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# omega:summary=Toggle a named niri workspace (scratchpad helper)
+# omega:args=<workspace-name>
+
+set -euo pipefail
+
+name=${1:?Usage: niri-toggle-workspace <workspace-name>}
+
+current=$(niri msg -j workspaces \
+  | jq -r '.[] | select(.is_focused) | .name // ""' \
+  | head -n1)
+
+if [[ $current == "$name" ]]; then
+  niri msg action focus-workspace-previous
+else
+  niri msg action focus-workspace "$name"
+fi
