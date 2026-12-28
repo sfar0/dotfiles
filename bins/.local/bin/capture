@@ -4,16 +4,20 @@
 # omega:group=capture
 # omega:examples=omega capture ocr
 
-# Keep hyprpicker alive until after grim captures so the screenshot sees the
-# frozen overlay rather than live content shifting during teardown.
+# On Hyprland, keep hyprpicker alive until after grim captures so the
+# screenshot sees the frozen overlay rather than live content shifting during
+# teardown. niri has no equivalent freeze, so skip it there.
 cleanup_freeze() {
-  [[ -n $PID ]] && kill $PID 2>/dev/null
+  [[ -n ${PID:-} ]] && kill "$PID" 2>/dev/null
 }
 trap cleanup_freeze EXIT
 
-hyprpicker -r -z >/dev/null 2>&1 &
-PID=$!
-sleep .1
+if [[ -z ${NIRI_SOCKET:-} ]] && command -v hyprpicker >/dev/null 2>&1; then
+  hyprpicker -r -z >/dev/null 2>&1 &
+  PID=$!
+  sleep .1
+fi
+
 SELECTION=$(slurp 2>/dev/null)
 
 [[ -z $SELECTION ]] && exit 0

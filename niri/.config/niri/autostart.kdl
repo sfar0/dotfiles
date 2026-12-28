@@ -1,0 +1,10 @@
+// spawn-at-startup "kitty"
+spawn-at-startup "swww-daemon"
+spawn-at-startup "nm-applet"
+spawn-at-startup "playerctld" "daemon"
+spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
+spawn-at-startup "sh" "-c" "wl-paste --type text --watch cliphist store"
+spawn-at-startup "swaync"
+// spawn-at-startup "tide-island"
+spawn-at-startup "noctalia"
+

@@ -1,0 +1,8 @@
+# Defaults, with a default wallpaper set
+[wallpaper]
+enabled = false
+fill_mode = "fit"
+directory = "~/gogeta/wallpaper/"
+
+[wallpaper.default]
+path = "~/gogeta/wallpaper/razobill.jpeg"

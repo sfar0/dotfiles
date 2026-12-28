@@ -1,0 +1,133 @@
+binds {
+    // Applications and session
+    Mod+Return repeat=false { spawn "kitty"; }
+    Mod+X repeat=false { spawn "nautilus"; }
+    Mod+C repeat=false { close-window; }
+    Mod+Escape { quit; }
+    Mod+P { spawn "rofi" "-show" "power-menu" "-modi" "power-menu:/home/omega/.local/bin/rofi-power-menu"; }
+    Mod+Shift+S { spawn "swaync-client" "-t" "-sw"; }
+
+    // Media, volume, brightness
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+    XF86AudioMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPause allow-when-locked=true { spawn "playerctl" "play-pause"; }
+
+    // Focus and movement
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H  { move-column-left; }
+    Mod+Shift+J  { move-window-down; }
+    Mod+Shift+K   { move-window-up; }
+    Mod+Shift+L { move-column-right; }
+    Mod+U { focus-workspace-down; }
+    Mod+I { focus-workspace-up; }
+
+    // Window state and layout
+    Mod+Shift+V repeat=false { toggle-window-floating; }
+    Mod+Shift+T repeat=false { switch-focus-between-floating-and-tiling; }
+    Mod+M repeat=false { maximize-window-to-edges; }
+    Mod+SHIFT+F repeat=false { fullscreen-window; }
+    Mod+F repeat=false { maximize-column; }
+    Mod+Alt+F repeat=false { toggle-windowed-fullscreen; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Equal { set-column-width "+2%"; }
+    Mod+Ctrl+Equal { set-window-height "+2%"; }
+
+    // AZERTY: period needs Shift, so semicolon is used
+    Mod+Comma { consume-or-expel-window-left; }
+    Mod+semicolon { consume-or-expel-window-right; }
+    Mod+Ctrl+Comma { consume-window-into-column; }
+    Mod+Ctrl+semicolon { expel-window-from-column; }
+
+    // Mod+W repeat=false { toggle-column-tabbed-display; }
+    Mod+WheelScrollUp   cooldown-ms=150 { focus-column-left; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-column-right; }
+    Mod+O repeat=false { toggle-overview; }
+
+    // Workspaces (AZERTY)
+    Mod+ampersand  { focus-workspace 1; }
+    Mod+eacute     { focus-workspace 2; }
+    Mod+quotedbl   { focus-workspace 3; }
+    Mod+apostrophe { focus-workspace 4; }
+    Mod+parenleft  { focus-workspace 5; }
+    Mod+minus      { focus-workspace 6; }
+    Mod+egrave     { focus-workspace 7; }
+    Mod+underscore { focus-workspace 8; }
+    Mod+ccedilla   { focus-workspace 9; }
+
+    Mod+Shift+ampersand  { move-window-to-workspace 1; }
+    Mod+Shift+eacute     { move-window-to-workspace 2; }
+    Mod+Shift+quotedbl   { move-window-to-workspace 3; }
+    Mod+Shift+apostrophe { move-window-to-workspace 4; }
+    Mod+Shift+parenleft  { move-window-to-workspace 5; }
+    Mod+Shift+minus      { move-window-to-workspace 6; }
+    Mod+Shift+egrave     { move-window-to-workspace 7; }
+    Mod+Shift+underscore { move-window-to-workspace 8; }
+    Mod+Shift+ccedilla   { move-window-to-workspace 9; }
+
+    // Laptop panel
+    Mod+F1 { spawn "niri" "msg" "output" "eDP-1" "off"; }
+    Mod+Shift+F1 { spawn "niri" "msg" "output" "eDP-1" "on"; }
+
+    // Screenshots
+    Print       { spawn "/home/omega/.local/bin/omega-capture" "screen"; }
+    Ctrl+Print  { spawn "/home/omega/.local/bin/omega-capture" "region"; }
+    Shift+Print { spawn "/home/omega/.local/bin/omega-capture" "clipboard"; }
+    Mod+T repeat=false { spawn "/home/omega/.local/bin/capture"; }
+
+   // Tide Island
+    // Mod+Tab { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "overview" "toggle"; }
+    // Mod+space { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleApplicationLauncher"; }
+    // Mod+E { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleControlCenter"; }
+    // Mod+Shift+E { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleWeather"; }
+    // Mod+Ctrl+P { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "togglePowerMenu"; }
+    // Mod+N { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleNotificationCenter"; }
+    // Mod+Shift+W { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleWallpaperPicker"; }
+    // Mod+V { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleClipboard"; }
+    // Mod+Shift+C { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleCalendar"; }
+    // Mod+Ctrl+Left { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "swipeLeft"; }
+    // Mod+Ctrl+Right { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "swipeRight"; }
+    // Mod+Ctrl+Down { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "showClock"; }
+    // Mod+Alt+T { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "showTimer"; }
+    // Mod+Ctrl+M { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "togglePlayer"; }
+    // Mod+Ctrl+O { spawn "/usr/bin/quickshell" "ipc" "--any-display" "-p" "/usr/share/tide-island" "call" "tide" "toggleFileShelf"; }
+
+    //Noctalia 
+    Mod+V { spawn-sh "noctalia msg panel-toggle clipboard";  }
+    Mod+Space { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Shift+Comma { spawn-sh "noctalia msg settings-toggle"; }
+    // Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
+    // Alt+Shift+Tab { spawn-sh "noctalia msg window-switcher hold reverse"; }
+
+    //monitors
+    // Focus another monitor
+    Mod+Alt+H { focus-monitor-left; }
+    Mod+Alt+L { focus-monitor-right; }
+    Mod+Alt+K { focus-monitor-up; }
+    Mod+Alt+J { focus-monitor-down; }
+
+    // Move the focused window to another monitor
+    Mod+Alt+Shift+H { move-window-to-monitor-left; }
+    Mod+Alt+Shift+L { move-window-to-monitor-right; }
+    Mod+Alt+Shift+K { move-window-to-monitor-up; }
+    Mod+Alt+Shift+J { move-window-to-monitor-down; }
+}

@@ -1,0 +1,12 @@
+# Rounder corners and no button outlines
+[shell]
+corner_radius_scale = 0
+button_borders = false
+font_family = ""
+
+[shell.animation]
+enabled = false
+#speed   = 1.0
+
+[shell.screen_corners]
+enabled = false

@@ -4,46 +4,170 @@ Personal configuration files for Hyprland (and some legacy X11) managed with [GN
 
 ## Setup
 
+### 1. Install dependencies
+
+Choose your distro:
+
+<details>
+<summary><b>Arch Linux</b></summary>
+
+```bash
+# Hyprland & core
+sudo pacman -S hyprland hyprpaper hyprlock hypridle uwsm xdg-desktop-portal-hyprland
+
+# Status bar & notifications
+sudo pacman -S waybar swaync wofi cliphist
+
+# Utilities
+sudo pacman -S jq slurp grim hyprshot wl-clipboard playerctl brightnessctl xdg-utils tesseract tesseract-data-eng network-manager-applet polkit-gnome
+
+# Apps & tools
+sudo pacman -S kitty nautilus btop impala bluetui wiremix stow zsh git curl wget tmux neovim fastfetch dunst rofi tofi picom starship
+```
+</details>
+
+<details>
+<summary><b>Debian / Ubuntu</b></summary>
+
+```bash
+# Hyprland is not in official repos — build from source or use a community PPA.
+# See: https://hyprland.org/ or use the hyprland-nvidia/hyprland PPA.
+
+# Utilities
+sudo apt install stow zsh git curl wget tmux neovim fastfetch dunst rofi picom kitty playerctl brightnessctl xdg-utils wl-clipboard network-manager-gnome policykit-1-gnome
+
+# Wayland tools
+sudo apt install waybar wofi swaync grim slurp jq
+
+# Install Oh My Zsh after ZSH is installed
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+</details>
+
+<details>
+<summary><b>Fedora</b></summary>
+
+```bash
+# Hyprland
+sudo dnf install hyprland hyprpaper hyprlock hypridle xdg-desktop-portal-hyprland
+
+# Status bar & notifications
+sudo dnf install waybar swaync wofi cliphist
+
+# Utilities
+sudo dnf install jq slurp grim hyprshot wl-clipboard playerctl brightnessctl xdg-utils tesseract network-manager-applet polkit-gnome
+
+# Apps & tools
+sudo dnf install kitty nautilus btop stow zsh git curl wget tmux neovim fastfetch dunst rofi picom starship
+```
+</details>
+
+### 2. Clone and run
+
 ```bash
 git clone https://github.com/subomega1/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-./setup.sh           # automated (recommended)
+./setup.sh
 ```
 
-`setup.sh` installs Hyprland and Wayland packages, core utilities, and ZSH dependencies (Oh My
-Zsh + plugins). It is geared towards **Arch Linux**. For other distros, install dependencies
-manually then stow.
+`setup.sh` stows all configs and sets up Oh My Zsh + plugins. No package installation — install those first (see above).
 
-Or manually stow individual configs:
+## Stack
 
-```bash
-stow hypr zsh waybar ...
-```
+Everything that comes with this setup:
 
-## Configurations
+### Compositor & Display
 
-| Directory       | Description |
-|----------------|-------------|
-| `zsh/`         | ZSH with Oh My Zsh, autosuggestions, syntax highlighting |
-| `starship/`    | Starship prompt |
-| `hypr/`        | Hyprland Wayland compositor config (primary) |
-| `i3/`          | i3 window manager with custom keybindings, autotiling, multi-monitor (legacy) |
-| `polybar/`     | Status bar (i3/x11) |
-| `waybar/`      | Wayland status bar |
-| `kitty/`       | Kitty terminal with Catppuccin theme |
-| `nvim/`        | Neovim  terminal text editor (my ide)|
-| `tmux/`        | Terminal multiplexer |
-| `vscode/`      | VSCode profiles and settings |
-| `picom/`       | Compositor for window effects and transparency |
-| `rofi/`        | Application launcher with custom menus |
-| `wofi/`        | Wayland-native launcher |
-| `tofi/`        | Minimal Wayland launcher (not using) |
-| `dunst/`       | Notification daemon |
-| `xresources/`  | X11 resource settings |
-| `xsettingsd/`  | X11 settings daemon |
-| `fastfetch/`   | System info fetch |
-| `gogeta/`      | Wallpaper collection |
-| `bins/`        | Custom scripts (lock, power, media, etc.) |
+| Tool | Config | Description |
+|------|--------|-------------|
+| `hyprland` | `hypr/` | Wayland compositor (primary) |
+| `hyprpaper` | — | Wallpaper daemon |
+| `hyprlock` | — | Screen locker |
+| `hypridle` | — | Idle management daemon |
+| `uwsm` | — | Wayland session manager |
+| `xdg-desktop-portal-hyprland` | — | Desktop portal (screenshare, etc.) |
+| `i3` | `i3/` | X11 window manager (legacy) |
+| `picom` | `picom/` | X11 compositor (legacy) |
+
+### Status Bar & Notifications
+
+| Tool | Config | Description |
+|------|--------|-------------|
+| `waybar` | `waybar/` | Wayland status bar |
+| `swaync` | — | Notification daemon (Wayland) |
+| `dunst` | `dunst/` | Notification daemon (X11) |
+| `polybar` | `polybar/` | X11 status bar (legacy) |
+
+### Launchers & Menus
+
+| Tool | Config | Description |
+|------|--------|-------------|
+| `rofi` | `rofi/` | App launcher & window switcher (X11) |
+| `wofi` | `wofi/` | App launcher (Wayland) |
+| `tofi` | `tofi/` | Minimal app launcher (Wayland) |
+
+### Terminal & Editor
+
+| Tool | Config | Description |
+|------|--------|-------------|
+| `kitty` | `kitty/` | GPU-accelerated terminal emulator |
+| `nvim` | `nvim/` | Modal text editor (Lazy.nvim) |
+| `tmux` | `tmux/` | Terminal multiplexer (TPM) |
+| `vscode` | `vscode/` | Code editor profiles |
+
+### Browser
+
+| Tool | Config | Description |
+|------|--------|-------------|
+| `waterfox` | `waterfox/` | User preferences (`user.js`), handlers and container identities |
+
+### Shell & Prompt
+
+| Tool | Config | Description |
+|------|--------|-------------|
+| `zsh` | `zsh/` | Shell with Oh My Zsh |
+| `starship` | `starship/` | Cross-shell prompt |
+| `fastfetch` | `fastfetch/` | System info fetch |
+
+### TUI Applications
+
+| Tool | Description |
+|------|-------------|
+| `btop` | System resource monitor |
+| `impala` | WiFi management TUI |
+| `bluetui` | Bluetooth management TUI |
+| `wiremix` | Network interface management TUI |
+| `nautilus` | File manager (GUI, not TUI) |
+
+### Utilities
+
+| Tool | Description |
+|------|-------------|
+| `slurp` | Select region on screen (screenshots) |
+| `grim` | Screenshot tool |
+| `hyprshot` | Hyprland screenshot utility |
+| `wl-clipboard` | Wayland clipboard |
+| `playerctl` | Media player controls |
+| `brightnessctl` | Backlight control |
+| `cliphist` | Clipboard history |
+| `jq` | JSON processor |
+| `tesseract` | OCR engine |
+| `network-manager-applet` | Network tray icon |
+| `polkit-gnome` | Authentication agent |
+
+### X11 (Legacy)
+
+| Config | Description |
+|--------|-------------|
+| `xresources/` | X11 resource settings |
+| `xsettingsd/` | X11 settings daemon |
+
+### Extras
+
+| Directory | Description |
+|-----------|-------------|
+| `gogeta/` | Wallpaper collection |
+| `bins/` | Custom scripts (lock, power, media controls, etc.) |
 
 ## Usage
 
@@ -54,12 +178,10 @@ stow -D <config>   # remove a configuration
 
 ## Requirements
 
-- **OS**: Linux (Ubuntu/Debian or Arch)
+- **OS**: Linux (Arch, Debian/Ubuntu, or Fedora)
 - **Display**: Wayland (Hyprland) — i3/X11 configs are legacy
 - **Shell**: ZSH
-- **Tools**: `stow`, `git`, `curl`, `wget`
-
-See `setup.sh` for full dependency list.
+- **Essentials**: `stow`, `git`, `curl`, `wget`
 
 
 

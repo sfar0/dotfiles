@@ -1,0 +1,13 @@
+[include]
+files = [
+  "shell.toml",
+  "look.toml",
+  "bar.toml",
+  "clipboard.toml",
+  "lancher.toml",
+  "wallpaper.toml",
+  "notification.toml",
+  "osd.toml"
+]
+[theme]
+mode = "dark"

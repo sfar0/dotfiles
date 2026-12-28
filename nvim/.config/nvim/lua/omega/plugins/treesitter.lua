@@ -1,29 +1,25 @@
-return { -- Highlight, edit, and navigate code
-	"nvim-treesitter/nvim-treesitter",
-	build = ":TSUpdate",
-	-- [[ Configure Treesitter ]] See `:help nvim-treesitter`
-	config = function()
-		require("nvim-treesitter").setup({
-			ensure_installed = {
-				"bash",
-				"c",
-				"diff",
-				"html",
-				"lua",
-				"luadoc",
-				"markdown",
-				"markdown_inline",
-				"query",
-				"vim",
-				"vimdoc",
-			},
-			auto_install = true,
-		})
-	end,
-	-- There are additional nvim-treesitter modules that you can use to interact
-	-- with nvim-treesitter. You should go explore a few and see what interests you:
-	--
-	--    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
-	--    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
-	--    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
-}
+-- tree-sitter: real syntax tree -> accurate highlighting, folding, textobjects.
+-- `ensure_installed` = parsers compiled up front (add your languages here).
+-- `auto_install` = parse any other filetype on the fly when you open it.
+-- Parsers are (re)built automatically on install/update via the PackChanged
+-- hook defined in lua/omega/init.lua. Add more languages to the list below if
+-- you want their syntax highlighting on first open.
+
+vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
+
+require("nvim-treesitter").setup({
+	ensure_installed = {
+		"bash",
+		"c",
+		"diff",
+		"html",
+		"lua",
+		"luadoc",
+		"markdown",
+		"markdown_inline",
+		"query",
+		"vim",
+		"vimdoc",
+	},
+	auto_install = true,
+})

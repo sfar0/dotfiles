@@ -1,0 +1,5 @@
+[notification.filter.browsers_media]
+enabled = true
+match = "[Bb]rave|[Hh]elium"
+show_toast = false
+play_sound = false

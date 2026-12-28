@@ -1,0 +1,5 @@
+# Full layout, toolbar at the bottom, opening on Recent
+[shell.launcher]
+layout = "full"
+search_position = "top"
+default_view = "recent"

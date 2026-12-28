@@ -1,0 +1,79 @@
+include "monitors.kdl"
+include "keybinds.kdl"
+include "env.kdl"
+include "autostart.kdl"
+include "rules.kdl"
+
+input {
+    keyboard {
+        xkb {
+            layout "fr"
+        }
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    mouse {
+    }
+
+    trackpoint {
+    }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+layout {
+    gaps 6
+
+    // center-focused-column "never"
+
+    default-column-width { proportion 1.0; }
+  preset-column-widths {
+      proportion 0.33333
+      proportion 0.5
+      proportion 0.66667
+      proportion 1.0
+  }
+
+focus-ring {
+        off
+    }
+
+    border {
+        width 3
+        active-color "#7fc8ff"
+        inactive-color "#505050"
+        urgent-color "#9b0000"
+    }
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+animations {
+}
+
+window-rule {
+    match title="^(Picture-in-Picture|Picture in picture)$"
+    open-floating true
+}
+window-rule {
+    open-maximized false
+    open-maximized-to-edges false
+    open-fullscreen false
+}
+window-rule {
+    match app-id="^kitty$"
+    default-column-width { proportion 1.0; }
+    open-maximized false
+    open-maximized-to-edges false
+}
