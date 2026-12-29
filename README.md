@@ -65,12 +65,18 @@ sudo dnf install kitty nautilus btop stow zsh git curl wget tmux neovim fastfetc
 ### 2. Clone and run
 
 ```bash
-git clone https://github.com/subomega1/dotfiles.git ~/dotfiles
+git clone git@github.com:sfar0/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./setup.sh
 ```
 
-`setup.sh` stows all configs and sets up Oh My Zsh + plugins. No package installation — install those first (see above).
+`setup.sh` stows all configs except `zsh`. No package installation — install those first (see above).
+
+For ZSH only (stows `zsh/.zshrc`, installs Oh My Zsh and plugins):
+
+```bash
+./setup-zsh.sh
+```
 
 ## Stack
 
@@ -111,7 +117,7 @@ Everything that comes with this setup:
 | Tool | Config | Description |
 |------|--------|-------------|
 | `kitty` | `kitty/` | GPU-accelerated terminal emulator |
-| `nvim` | `nvim/` | Modal text editor (Lazy.nvim) |
+| `nvim` | `nvim/` | Modal text editor (built-in `vim.pack`) |
 | `tmux` | `tmux/` | Terminal multiplexer (TPM) |
 | `vscode` | `vscode/` | Code editor profiles |
 
@@ -172,7 +178,9 @@ Everything that comes with this setup:
 ## Usage
 
 ```bash
-stow <config>      # apply a configuration
+./setup.sh         # stow all configs except zsh
+./setup-zsh.sh     # zsh-only setup (stow + Oh My Zsh + plugins)
+stow <config>      # apply a single configuration
 stow -D <config>   # remove a configuration
 ```
 
